@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "SafeSurf Guardian",
+  "description": "Block adult websites and keep browsing safe.",
+  "version": "1.0",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon-16.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "blocklist_1", "enabled": true, "path": "rules_1.json" },
+      { "id": "blocklist_2", "enabled": true, "path": "rules_2.json" },
+      { "id": "blocklist_3", "enabled": true, "path": "rules_3.json" },
+      { "id": "blocklist_4", "enabled": true, "path": "rules_4.json" },
+      { "id": "blocklist_5", "enabled": true, "path": "rules_5.json" },
+      { "id": "blocklist_6", "enabled": true, "path": "rules_6.json" },
+      { "id": "keyword_rules", "enabled": true, "path": "keyword_rules.json" }
+    ]
+  }
+}

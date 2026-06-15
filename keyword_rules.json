@@ -1,0 +1,27 @@
+[
+  {
+    "id": 500001,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": "^https?://([^/]+)?(porn|xvideos|pornhub|xnxx|xhamster|redtube|youporn|brazzers|onlyfans|rule34)[^/]*\\.",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "stylesheet",
+        "script",
+        "image",
+        "font",
+        "object",
+        "xmlhttprequest",
+        "ping",
+        "csp_report",
+        "media",
+        "websocket",
+        "other"
+      ]
+    }
+  }
+]
